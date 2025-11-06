@@ -11,7 +11,7 @@ from .providers import AIProvider, CodexCLIProvider, MockAIProvider
 logger = logging.getLogger(__name__)
 
 
-class YemotAI:
+class AI:
     """
     המחלקה הראשית של yemot-ai.
     
@@ -63,7 +63,7 @@ class YemotAI:
         else:
             self.provider = self._create_provider(provider_type, **provider_kwargs)
         
-        logger.info(f"יצירת YemotAI עם ספק {type(self.provider).__name__}")
+        logger.info(f"יצירת AI עם ספק {type(self.provider).__name__}")
 
     def _create_provider(self, provider_type: str, **kwargs) -> AIProvider:
         """
@@ -233,7 +233,7 @@ class YemotAI:
             session_store: מנהל אחסון סשנים (אופציונלי)
             
         Returns:
-            מנהל YemotAI מוכן לשימוש
+            מנהל AI מוכן לשימוש
         """
         return cls(
             provider_type="codex",
@@ -257,7 +257,7 @@ class YemotAI:
             session_store: מנהל אחסון סשנים (אופציונלי)
             
         Returns:
-            מנהל YemotAI מוכן לשימוש
+            מנהל AI מוכן לשימוש
         """
         return cls(
             provider_type="openai",
@@ -276,7 +276,7 @@ class YemotAI:
             session_store: מנהל אחסון סשנים (אופציונלי)
             
         Returns:
-            מנהל YemotAI מוכן לשימוש
+            מנהל AI מוכן לשימוש
         """
         return cls(
             provider_type="mock",
@@ -286,7 +286,7 @@ class YemotAI:
 
 
 # פונקציות עזר לשימוש מהיר
-def create_ai_manager(provider_type: str = "codex", **kwargs) -> YemotAI:
+def create_ai_manager(provider_type: str = "codex", **kwargs) -> AI:
     """
     פונקציית עזר ליצירת מנהל AI.
     
@@ -295,12 +295,12 @@ def create_ai_manager(provider_type: str = "codex", **kwargs) -> YemotAI:
         **kwargs: פרמטרים נוספים
         
     Returns:
-        מנהל YemotAI מוכן לשימוש
+        מנהל AI מוכן לשימוש
     """
-    return YemotAI(provider_type=provider_type, **kwargs)
+    return AI(provider_type=provider_type, **kwargs)
 
 
-def handle_yemot_hangup(ai_manager: YemotAI, params: Dict[str, Any]) -> None:
+def handle_yemot_hangup(ai_manager: AI, params: Dict[str, Any]) -> None:
     """
     פונקציית עזר לטיפול בניתוק שיחה של ימות המשיח.
     

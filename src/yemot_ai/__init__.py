@@ -6,16 +6,15 @@ yemot-ai: חבילת Python לחיבור סוכני AI למערכות ימות �
 """
 
 __version__ = "0.1.0"
-__author__ = "Heskishar F."
-__email__ = "heskisharf@gmail.com"
+__author__ = "davidTheDeveloper"
+__email__ = "dev@code-chai.com"
 
-from .core import YemotAI as AI
+from .core import AI
 from .session_store import SessionStore, MemorySessionStore, JSONSessionStore
 from .providers import AIProvider, CodexCLIProvider, MockAIProvider
 
 __all__ = [
     "AI",
-    "YemotAI",  # שמירה על תאימות לאחור
     "SessionStore", 
     "MemorySessionStore",
     "JSONSessionStore",
@@ -23,6 +22,3 @@ __all__ = [
     "CodexCLIProvider",
     "MockAIProvider",
 ]
-
-# שמירה על תאימות לאחור
-YemotAI = AI
